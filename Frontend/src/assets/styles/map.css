@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Leaflet map styles
+   ========================================================================== */
+
+.map-shell { position: relative; height: 560px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-md); z-index: 0; }
+.map-shell .leaflet-container { width: 100%; height: 100%; z-index: 0; }
+
+.map-panel {
+  position: absolute; top: 14px; left: 14px; z-index: 500;
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(6px);
+  border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-md);
+  padding: 12px 14px; max-width: 280px;
+}
+.map-panel h4 { margin: 0 0 8px; font-size: 0.95rem; }
+.map-panel .layers { display: flex; flex-direction: column; gap: 6px; }
+.map-panel .layer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+.map-panel .count { font-size: 11.5px; color: var(--ink-faint); background: var(--cream-deep); padding: 1px 8px; border-radius: var(--r-full); }
+
+.legend {
+  position: absolute; bottom: 14px; left: 14px; z-index: 500;
+  background: rgba(255,255,255,0.95); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 8px 12px; font-size: 12px; display: flex; gap: 14px; box-shadow: var(--shadow-sm);
+}
+.legend .lg { display: flex; align-items: center; gap: 6px; }
+.legend .dot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
+
+.leaflet-popup-content-wrapper { border-radius: var(--r-md); }
+.leaflet-popup-content { margin: 12px 14px; font-family: var(--font-body); }
+.map-popup { min-width: 180px; }
+.map-popup img { width: 100%; height: 90px; object-fit: cover; border-radius: var(--r-sm); margin-bottom: 8px; }
+.map-popup b { color: var(--green-900); font-size: 13.5px; display: block; }
+.map-popup small { color: var(--ink-soft); font-size: 12px; }
+
+/* Route map */
+.route-map { height: 420px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); position: relative; }
+
+/* Custom markers */
+.leaflet-div-icon { background: transparent; border: none; }
+.hy-marker {
+  width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+.hy-marker svg { transform: rotate(45deg); }
+.hy-marker.hotel { background: var(--green-700); }
+.hy-marker.place { background: var(--terracotta); }
+.hy-marker.bus { background: var(--info); }
+.hy-marker.user { background: var(--marigold); width: 24px; height: 24px; }
+
+/* ── Popup cards (maps.zip "card" design, themed) ──────────────────────── */
+.map-card { display: flex; flex-direction: column; gap: 8px; min-width: 200px; }
+.map-card .mc-img { width: 100%; height: 100px; object-fit: cover; border-radius: var(--r-sm); background: var(--green-100); }
+.map-card .mc-img-fallback { display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.map-card .mc-main { display: flex; flex-direction: column; gap: 3px; }
+.map-card .mc-title { color: var(--green-900); font-size: 13.5px; line-height: 1.3; }
+.map-card .mc-meta { color: var(--ink-soft); font-size: 12px; }
+.map-card .mc-rating { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 12px; }
+.map-card .mc-rating em { font-style: normal; color: var(--green-800); font-weight: 500; }
+.map-card .mc-actions { display: flex; gap: 6px; margin-top: 6px; }
+.mc-btn {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 6px 10px; border-radius: var(--r-sm); border: 1px solid var(--green-600);
+  background: #fff; color: var(--green-700); font-size: 12px; font-weight: 500; cursor: pointer;
+  transition: all var(--t-fast);
+}
+.mc-btn:hover { background: var(--green-50); }
+.mc-btn-nav { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.mc-btn-nav:hover { background: var(--color-primary-light); }
+.map-card-bus { gap: 6px; }
+.map-card-bus .mc-row { display: flex; align-items: center; gap: 8px; }
+.map-card-bus .mc-bus-icon { font-size: 22px; }
+.map-card-bus .mc-phone { color: var(--green-700); flex-shrink: 0; }
+
+/* ── Navigation (maps.zip feature) ─────────────────────────────────────── */
+.nav-popup { display: flex; flex-direction: column; gap: 4px; min-width: 170px; }
+.nav-popup b { color: var(--green-900); font-size: 13px; }
+.nav-popup .nav-status { font-size: 12.5px; }
+.nav-popup .nav-status.visited { color: var(--color-accent); }
+.nav-popup .nav-status.nearby { color: var(--color-accent-gold); }
+.nav-popup .nav-status.travelling { color: var(--color-primary); }
+.nav-popup small { color: var(--ink-soft); font-size: 11.5px; }
+
+.nav-panel {
+  position: absolute; top: 14px; right: 14px; z-index: 500;
+  background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(6px);
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg); width: 230px; overflow: hidden;
+}
+.nav-panel-head {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+  background: var(--color-primary); color: #fff; font-size: 13px;
+}
+.nav-panel-head b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-stop {
+  background: rgba(255, 255, 255, 0.22); border: none; color: #fff;
+  border-radius: 50%; width: 22px; height: 22px; display: inline-flex;
+  align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+}
+.nav-stop:hover { background: rgba(255, 255, 255, 0.4); }
+.nav-panel-body { padding: 10px 12px; display: flex; align-items: baseline; gap: 10px; }
+.nav-dist { font-family: var(--font-display); font-size: 1.5rem; color: var(--green-900); line-height: 1; }
+.nav-status-text { font-size: 12px; }
+
+.map-geo-error {
+  position: absolute; bottom: 14px; right: 14px; z-index: 500;
+  background: var(--danger-soft); color: var(--danger);
+  border-radius: var(--r-md); padding: 8px 12px; font-size: 12px;
+  display: flex; align-items: center; gap: 6px; box-shadow: var(--shadow-sm);
+}

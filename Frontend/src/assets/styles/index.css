@@ -1,0 +1,148 @@
+/* ==========================================================================
+   HimalYatra Design System — global tokens & base styles
+   Theme: HimalYatra blue (primary) + green (accent), white background
+   ========================================================================== */
+
+:root {
+  /* ── Canonical theme tokens ─────────────────────────────────────────── */
+  --color-primary: #0b6fa8;        /* HimalYatra blue (logo) */
+  --color-primary-light: #0d82b8;  /* lighter blue for hover states */
+  --color-primary-dark: #0b6d84;   /* darker blue-teal for pressed/active */
+  --color-primary-soft: #d9e5f1;   /* soft blue tint (fills, chips) */
+  --color-accent: #2ea44f;         /* HimalYatra green (logo accent) */
+  --color-accent-dark: #288d42;    /* darker green for hover */
+  --color-accent-soft: #e7f4e9;    /* soft green tint (success fills) */
+  --color-accent-gold: #f2b705;    /* gold accent (CTAs, stars, user pin) */
+  --color-accent-red: #ef4444;     /* red accent (danger, errors) */
+  --color-bg2: #ffffff;            /* secondary surface background */
+
+  /* ── Brand scale: primary blue (drives navbar, hero, buttons, sidebar) ──
+     Legacy `--green-*` names are kept as aliases so every component follows
+     the theme without touching component files. */
+  --green-950: #05283c;
+  --green-900: #073450;
+  --green-800: #0a4f75;
+  --green-700: var(--color-primary);
+  --green-600: var(--color-primary-light);
+  --green-500: #1e90c0;
+  --green-200: #b9d9ec;
+  --green-100: var(--color-primary-soft);
+  --green-50: #edf4fb;
+
+  /* Neutrals (warm cream, paper feel) */
+  --cream: #faf8f1;
+  --cream-deep: #f3efe2;
+  --white: #ffffff;
+  --ink: #1c2b23;
+  --ink-soft: #54645b;
+  --ink-faint: #7d8b83;
+  --line: #e3e6df;
+  --line-strong: #cfd6cc;
+
+  /* Accents */
+  --marigold: var(--color-accent-gold);
+  --marigold-deep: #d69e00;
+  --marigold-soft: #fdf3d3;
+  --terracotta: #c05b3a;
+  --terracotta-soft: #f9e4dc;
+
+  /* Prayer-flag palette (used sparingly) */
+  --flag-blue: #3b82c4;
+  --flag-white: #f5f2e8;
+  --flag-red: #d84b3a;
+  --flag-green: var(--color-accent);
+  --flag-yellow: var(--color-accent-gold);
+
+  /* Status */
+  --danger: var(--color-accent-red);
+  --danger-soft: #fdecec;
+  --success: var(--color-accent);
+  --success-soft: var(--color-accent-soft);
+  --warning: #d98a00;
+  --warning-soft: var(--marigold-soft);
+  --info: #17879a;
+  --info-soft: #e0f2f5;
+
+  /* Typography */
+  --font-body: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Marcellus', 'Poppins', Georgia, serif;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(23, 43, 32, 0.06);
+  --shadow-md: 0 4px 14px rgba(23, 43, 32, 0.08);
+  --shadow-lg: 0 12px 32px rgba(23, 43, 32, 0.14);
+  --shadow-green: 0 6px 20px rgba(11, 111, 168, 0.25);
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-full: 999px;
+
+  /* Layout */
+  --nav-h: 68px;
+  --sidebar-w: 248px;
+  --container: 1200px;
+
+  /* Transitions */
+  --t-fast: 0.15s ease;
+  --t-med: 0.25s ease;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--green-900); margin: 0 0 0.5em; font-weight: 400; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.05rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--green-700); text-decoration: none; }
+a:hover { color: var(--green-600); }
+
+img { max-width: 100%; display: block; }
+
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; font-size: 14px; color: var(--ink); }
+
+::selection { background: var(--green-200); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Leaflet needs its own height context */
+.leaflet-container { font-family: var(--font-body); }
+
+/* Utility */
+.container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+.text-muted { color: var(--ink-soft); }
+.text-small { font-size: 13px; }
+.text-accent { color: var(--green-700); }
+.mt-1 { margin-top: 8px; } .mt-2 { margin-top: 16px; } .mt-3 { margin-top: 24px; } .mt-4 { margin-top: 32px; }
+.mb-1 { margin-bottom: 8px; } .mb-2 { margin-bottom: 16px; } .mb-3 { margin-bottom: 24px; } .mb-4 { margin-bottom: 32px; }
+.flex { display: flex; } .flex-col { flex-direction: column; } .items-center { align-items: center; }
+.justify-between { justify-content: space-between; } .gap-1 { gap: 8px; } .gap-2 { gap: 16px; } .gap-3 { gap: 24px; }
+.wrap { flex-wrap: wrap; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

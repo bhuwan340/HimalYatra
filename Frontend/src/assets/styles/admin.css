@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Admin console styles
+   ========================================================================== */
+
+.admin-shell { display: flex; min-height: 100vh; background: var(--cream); }
+
+/* ── Sidebar ────────────────────────────────────────────────────────────── */
+.admin-sidebar {
+  width: var(--sidebar-w); flex-shrink: 0; background: var(--green-950); color: rgba(255,255,255,0.85);
+  display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.as-brand {
+  display: flex; align-items: center; gap: 10px; padding: 18px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1); color: #fff;
+}
+.as-brand .brand-mark { width: 129px; height: 36px; box-shadow: none; }
+.as-brand strong { font-family: var(--font-display); font-size: 1.1rem; display: block; line-height: 1.1; }
+.as-brand small { font-size: 10.5px; opacity: 0.7; letter-spacing: 0.5px; }
+.as-close { display: none; margin-left: auto; background: none; border: none; color: #fff; }
+
+.as-nav { padding: 14px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.as-nav a {
+  display: flex; align-items: center; gap: 11px; padding: 10px 14px; border-radius: var(--r-sm);
+  color: rgba(255,255,255,0.78); font-size: 13.5px; font-weight: 500; transition: all var(--t-fast);
+}
+.as-nav a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.as-nav a.active { background: var(--green-700); color: #fff; box-shadow: var(--shadow-green); }
+
+.as-foot { padding: 14px 12px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 4px; }
+.as-user { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 6px; }
+.as-user .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--marigold); color: #3d2b00; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.as-user strong { display: block; font-size: 13px; color: #fff; line-height: 1.2; }
+.as-user small { font-size: 11px; opacity: 0.65; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+.as-link {
+  display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: var(--r-sm);
+  background: none; border: none; color: rgba(255,255,255,0.7); font-size: 13px; text-align: left;
+}
+.as-link:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+/* ── Main area ──────────────────────────────────────────────────────────── */
+.admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.admin-topbar {
+  height: 62px; display: flex; align-items: center; gap: 14px; padding: 0 26px;
+  background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 400;
+}
+.at-title { margin: 0; font-size: 1.2rem; }
+.at-user { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.at-user .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--green-700); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; }
+.admin-burger { display: none; }
+
+.admin-content { padding: 26px; max-width: 1400px; width: 100%; }
+.admin-backdrop { position: fixed; inset: 0; background: rgba(7, 30, 18, 0.5); z-index: 900; }
+
+/* Toolbar above tables */
+.toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.toolbar .toolbar-search { flex: 1; min-width: 220px; max-width: 380px; }
+.toolbar .toolbar-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Image manager inside edit forms */
+.img-manager { display: flex; flex-wrap: wrap; gap: 10px; }
+.img-manager .im-item { position: relative; width: 96px; height: 82px; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line); }
+.img-manager .im-item img { width: 100%; height: 100%; object-fit: cover; }
+.img-manager .im-item .im-del {
+  position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff;
+  border: none; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+}
+.img-manager .im-item .im-del:hover { background: var(--danger); }
+
+@media (max-width: 900px) {
+  .admin-sidebar {
+    position: fixed; left: 0; top: 0; z-index: 1000; transform: translateX(-100%);
+    transition: transform 0.25s ease; box-shadow: var(--shadow-lg);
+  }
+  .admin-sidebar.open { transform: translateX(0); }
+  .as-close { display: inline-flex; }
+  .admin-burger { display: inline-flex; }
+  .admin-content { padding: 18px; }
+}
